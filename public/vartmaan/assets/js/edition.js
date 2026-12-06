@@ -94,31 +94,42 @@
   safe("progress bar", progressBar);
   safe("ticker", ticker);
 
-  /* ---------- workflow proof switcher ---------- */
-  function proofStates() {
-    var rail = $("[data-proof-states]");
-    var image = $("[data-proof-image]");
-    var caption = $("[data-proof-caption]");
-    var copy = $("[data-proof-copy]");
-    if (!rail || !image) return;
-    var states = {
-      received: ["assets/screens/vartmaan-inbox-footage-clean.webp", "Received / intake", "The story arrives with its source, slug, and first review state."],
-      matched: ["assets/screens/vartmaan-detail-status-chips.webp", "Matched / footage", "The matcher shows Found, Waiting, Not found, or Picked by hand."],
-      reviewed: ["assets/screens/vartmaan-inbox-edit.webp", "Reviewed / editor", "The desk can edit, reject, move back to review, or approve."],
-      fed: ["assets/screens/vartmaan-feed.webp", "Fed / Octopus", "Approved stories move into the newsroom feed with their state intact."]
-    };
-    $$("[data-proof-state]", rail).forEach(function (button) {
-      button.addEventListener("click", function () {
-        var next = states[button.getAttribute("data-proof-state")];
-        if (!next) return;
-        $$("[data-proof-state]", rail).forEach(function (b) { b.classList.toggle("is-active", b === button); });
-        image.src = next[0]; image.alt = next[1] + " screen from the Vartmaan desk.";
-        if (caption) caption.textContent = next[1];
-        if (copy) copy.textContent = next[2];
-      });
+  /* ---------- smooth scrolling (shared) ----------
+     Lenis + ScrollTrigger when both loaded and motion is allowed. Exposes
+     window.vartmaanScroll.to(y) so the intro, walkthrough and rails can jump. */
+  function navH() { var n = $(".sectionnav"); return n ? n.getBoundingClientRect().height : 0; }
+  var lenis = null;
+  function scrollToY(y) {
+    if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+    else window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  }
+  window.vartmaanScroll = { to: scrollToY, navH: navH };
+  function smooth() {
+    var gsap = window.gsap, ST = window.ScrollTrigger;
+    if (gsap && ST) gsap.registerPlugin(ST);
+    if (reduce || !window.Lenis || !gsap || !ST) return;
+    try {
+      lenis = new window.Lenis({ lerp: 0.11, smoothWheel: true });
+      lenis.on("scroll", ST.update);
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } catch (e) { lenis = null; return; }
+    window.vartmaanScroll.lenis = lenis;
+    // In-page links go through Lenis; focus moves to the target for keyboard users.
+    doc.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute("href").slice(1);
+      var target = id ? doc.getElementById(id) : null;
+      if (!target) return;
+      ev.preventDefault();
+      var y = target.getBoundingClientRect().top + window.scrollY - (id === "top" ? 0 : navH());
+      scrollToY(Math.max(0, y));
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      history.replaceState(null, "", "#" + id);
     });
   }
-  safe("workflow proof", proofStates);
 
   /* ---------- scroll-scrubbed films ---------- */
   function startFilms() {
@@ -126,41 +137,6 @@
     var gsap = window.gsap;
     var ST = window.ScrollTrigger;
     if (!films.length || reduce || !gsap || !ST) return; // static stills stay
-    gsap.registerPlugin(ST);
-
-    var lenis = null;
-    if (window.Lenis) {
-      try {
-        lenis = new window.Lenis({ lerp: 0.11, smoothWheel: true });
-        lenis.on("scroll", ST.update);
-        gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-        gsap.ticker.lagSmoothing(0);
-      } catch (e) { lenis = null; }
-    }
-
-    function navH() { var n = $(".sectionnav"); return n ? n.getBoundingClientRect().height : 0; }
-    function scrollToY(y) {
-      if (lenis) lenis.scrollTo(y, { duration: 1.1 });
-      else window.scrollTo({ top: y, behavior: "smooth" });
-    }
-
-    // In-page links go through Lenis; focus moves to the target for keyboard users.
-    if (lenis) {
-      doc.addEventListener("click", function (ev) {
-        var a = ev.target.closest && ev.target.closest('a[href^="#"]');
-        if (!a) return;
-        var id = a.getAttribute("href").slice(1);
-        var target = id ? doc.getElementById(id) : null;
-        if (!target) return;
-        ev.preventDefault();
-        var y = target.getBoundingClientRect().top + window.scrollY - (id === "top" ? 0 : navH());
-        scrollToY(Math.max(0, y));
-        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-        target.focus({ preventScroll: true });
-        history.replaceState(null, "", "#" + id);
-      });
-    }
-
     // Landscape phones and very short windows get the still frames instead.
     var tallMQ = window.matchMedia("(min-height: 501px)");
     var instances = [];
@@ -382,6 +358,7 @@
     return { setMode: setMode };
   }
 
-  if (doc.readyState === "complete") safe("films", startFilms);
-  else doc.addEventListener("DOMContentLoaded", function () { safe("films", startFilms); });
+  function boot() { safe("smooth scrolling", smooth); safe("films", startFilms); }
+  if (doc.readyState === "complete") boot(); // deferred scripts run while readyState is "interactive", before the CDN scripts
+  else doc.addEventListener("DOMContentLoaded", boot);
 })();

@@ -10,38 +10,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&display=swap">
-  <link rel="stylesheet" href="assets/css/edition.css">
+  <link rel="stylesheet" href="assets/css/edition.css?v=9">
+  <link rel="stylesheet" href="assets/css/front.css?v=9">
   <script>(function(){try{var force=new URLSearchParams(location.search).has('motion');if((!force&&matchMedia('(prefers-reduced-motion: reduce)').matches)||innerHeight<501)return;document.documentElement.classList.add('has-intro')}catch(e){}})();</script>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <script src="assets/js/edition.js" defer></script>
+  <script src="assets/js/edition.js?v=9" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" defer></script>
-  <script src="assets/js/intro.js" defer></script>
+  <script src="assets/js/intro.js?v=9" defer></script>
+  <script src="assets/js/front.js?v=9" defer></script>
 </head>
-<body>
+<body class="frontpage">
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
 
-  <header class="masthead paper" id="top">
-    <div class="wrap">
-      <p class="dateline mono">
-        <span>[ JAIPUR ]</span>
-        <span>[ <time data-today datetime="2026-11-11">WED 11 NOV 2026</time> ]</span>
-        <span>[ EDITION 01 ]</span>
-      </p>
-      <div class="nameplate">
-        <p class="ear ear--l">Assignment-desk intake for the Hindi newsroom</p>
-        <p class="nameplate__title"><a class="nameplate__name" href="index.html" aria-current="page">Vartmaan AI</a><span class="nameplate__hi" lang="hi">वर्तमान</span></p>
-        <p class="ear ear--r"><span class="live-dot" aria-hidden="true"></span>Live on the assignment desk</p>
-      </div>
-    </div>
-  </header>
-  <nav class="sectionnav" aria-label="Main">
+  <!-- The navbar drops in from the top once today's edition has settled. -->
+  <nav class="sectionnav sitenav" id="sitenav" aria-label="Main">
     <div class="wrap sectionnav__inner">
-      <a class="sectionnav__brand" href="index.html" aria-label="Vartmaan AI, front page"><span class="sectionnav__wordmark">VARTMAAN</span></a>
+      <a class="sitenav__brand" href="#top" aria-label="Vartmaan AI, back to the front page">Vartmaan<span>AI</span></a>
       <ul class="sectionnav__links">
-        <li><a href="#main" aria-current="page">Home</a></li>
+        <li><a href="#top" aria-current="page">Home</a></li>
         <li><a href="/how-it-works" target="_top">How it works</a></li>
         <li><a href="/proof" target="_top">Proof</a></li>
         <li><a href="/contact" target="_top">Contact</a></li>
@@ -50,6 +39,71 @@
   </nav>
 
   <main id="main" tabindex="-1">
+
+    <!-- 1. INTRO → HERO. The 3D intro plays first (desk app on a tablet → paper →
+         crumpled ball → today's edition). When it settles, the canvas hands over
+         to the real newspaper below, which is the hero. Without motion, WebGL or
+         the CDN, the newspaper is shown on its own. -->
+    <section class="intro" id="top" data-intro aria-labelledby="front-title">
+      <div class="intro__stage">
+        <div class="intro__scene" aria-hidden="true">
+          <div class="intro__paper"></div>
+          <div class="intro__poster"><img src="assets/screens/vartmaan-inbox-footage-clean.webp" width="2880" height="1800" alt="" decoding="async"></div>
+          <canvas class="intro__canvas"></canvas>
+          <p class="intro__stamp mono">VARTMAAN AI <span>/</span> ASSIGNMENT DESK</p>
+          <div class="intro__caption">
+            <p class="intro__cap mono" data-intro-cap>00 · THE DESK APP</p>
+            <p class="intro__note" data-intro-note>The assignment desk's inbox, with a reporter's story and its footage.</p>
+          </div>
+          <p class="intro__cue mono"><span>Scroll to open today's edition</span><i></i></p>
+        </div>
+        <button class="intro__skip mono" type="button" data-intro-skip>Skip intro</button>
+
+        <div class="front" data-front>
+          <div class="wrap front__wrap">
+            <p class="dateline mono">
+              <span>[ JAIPUR ]</span>
+              <span>[ <time data-today datetime="2026-12-06">SUN 06 DEC 2026</time> ]</span>
+              <span>[ EDITION 01 ]</span>
+            </p>
+            <div class="nameplate">
+              <p class="ear ear--l">Assignment-desk intake for the Hindi newsroom</p>
+              <p class="nameplate__title"><span class="nameplate__name">Vartmaan AI</span><span class="nameplate__hi" lang="hi">वर्तमान</span></p>
+              <p class="ear ear--r"><span class="live-dot" aria-hidden="true"></span>Live on the assignment desk</p>
+            </div>
+            <div class="front__cols">
+              <article class="front__col front__col--lead">
+                <h1 class="front__title" id="front-title">Every reporter's file reaches one desk, with its slug and its footage.</h1>
+                <p class="front__body">Stories arrive on WhatsApp, in Outlook and through the Reporter app. Vartmaan AI gathers them into one inbox, keeps the reporter's slug as typed, tags the district, and finds the footage the reporter already put on the newsroom FTP.</p>
+                <p class="front__strap">People make every call.</p>
+                <div class="front__actions">
+                  <a class="btn btn--red" href="#walk">Follow one story</a>
+                  <a class="btn btn--line" href="#desk">See the desk</a>
+                </div>
+              </article>
+              <article class="front__col">
+                <h2 class="front__head">From a reporter's phone to the Octopus feed</h2>
+                <p class="front__body">Follow the Udaipur tourist-season story through filing, the inbox, its slug and folder, the footage match, the district tag, the editor, and Approve.</p>
+                <p class="front__slug mono">091126_UDR_PARYATAN_SEASON_AV_REPORTER</p>
+                <a class="more" href="#walk">Seven steps, one story</a>
+              </article>
+              <article class="front__col front__col--italic">
+                <h2 class="front__head">Read-only by design</h2>
+                <p class="front__body">It never changes the reporter's footage; the only place it writes is its own folder. Nothing reaches Octopus until a person on the desk approves it.</p>
+                <ul class="front__facts mono">
+                  <li><span>Reporter's footage</span><b>Read only</b></li>
+                  <li><span>Vartmaan's folder</span><b>Writes here</b></li>
+                  <li><span>Octopus</span><b>After Approve</b></li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="intro__runway" aria-hidden="true"></div>
+    </section>
+
+    <!-- 2. TICKER -->
     <section class="ticker ink" aria-label="Breaking: product facts and sample stories">
       <div class="ticker__track" data-ticker tabindex="0">
         <ul class="ticker__list">
@@ -66,167 +120,317 @@
       <button class="ticker__toggle mono" type="button" data-ticker-toggle aria-pressed="false" hidden>Pause</button>
     </section>
 
-    <article class="lead paper" aria-labelledby="lead-title">
-      <div class="wrap lead__grid">
-        <div class="lead__copy">
-        <p class="kicker">For the input desk</p>
-          <h1 class="lead__title" id="lead-title">Every reporter's file reaches one desk, with its slug and its footage. People make every call.</h1>
-          <p class="byline mono">From the assignment desk <span aria-hidden="true">/</span> Jaipur</p>
-          <p class="deck">Stories arrive on WhatsApp, in Outlook and through the Reporter app. Vartmaan AI gathers them into one inbox, keeps the reporter's slug as typed, tags the district, and finds the footage the reporter already put on the newsroom FTP.</p>
-          <p class="lead__body">It never changes the reporter's footage; the only place it writes is its own folder. Nothing reaches Octopus, the newsroom system, until a person on the desk approves it.</p>
-          <div class="lead__actions">
-            <a class="btn btn--red" href="#film">Follow one story</a>
-            <a class="btn btn--line" href="#film">Watch it work</a>
-          </div>
-        </div>
-        <div class="lead__photo">
-          <figure class="newsphoto">
-              <img src="assets/screens/vartmaan-inbox-footage-clean.webp" width="2880" height="1800" fetchpriority="high" alt="The Vartmaan intake inbox: a list of reporters' stories on the left; on the right the Udaipur reporter's story with its slug, tagged Udaipur, and a Footage panel marked Found with three video files; Edit story, Reject and Approve at the bottom.">
-              <figcaption><span class="credit mono">Sample data / Intake</span>The Udaipur reporter's story in the inbox: slug, district, and footage marked Found on the FTP, above Edit story, Reject and Approve. The sender's number is blurred.</figcaption>
-            </figure>
-        </div>
-      </div>
-    </article>
-
-    <section class="desk-proof ink" id="desk-proof" aria-labelledby="desk-proof-title">
-      <section class="intro" id="intro" data-intro aria-label="Intro: from the desk app to today's edition"><div class="intro__stage"><div class="intro__paper" aria-hidden="true"></div><div class="intro__poster" aria-hidden="true"><img src="assets/screens/vartmaan-inbox-footage-clean.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></div><canvas class="intro__canvas" aria-hidden="true"></canvas><p class="intro__stamp mono" aria-hidden="true">VARTMAAN AI <span>/</span> ASSIGNMENT DESK</p><p class="intro__edition mono" aria-hidden="true">EDITION 01<br>JAIPUR · 2026</p><p class="sr-only">A short scrolling intro, shown as an animation: the Vartmaan AI intake inbox with a reporter's story and its footage turns into today's edition of the desk story.</p><div class="intro__caption" aria-hidden="true"><p class="intro__cap mono" data-intro-cap>00 · THE DESK APP</p><p class="intro__note" data-intro-note>The assignment desk's inbox, with a reporter's story and its footage.</p></div></div></section>
-      <div class="wrap desk-proof__grid">
-        <div class="desk-proof__copy">
+    <!-- 3. THE DESK: one custom app window with four states -->
+    <section class="desk ink" id="desk" aria-labelledby="desk-title">
+      <div class="wrap desk__grid">
+        <div class="desk__copy">
           <p class="kicker">One story, kept intact</p>
-          <h2 class="desk-proof__title" id="desk-proof-title">From a reporter's file to the desk's next decision</h2>
-          <p class="desk-proof__lede">Vartmaan does the sorting work around the story. The editor still decides what moves.</p>
-          <ol class="desk-proof__states" data-proof-states>
-            <li><button type="button" class="desk-proof__state is-active" data-proof-state="received"><span class="desk-proof__num">01</span><span><b>Received</b><small>WhatsApp, Outlook, or Reporter app</small></span></button></li>
-            <li><button type="button" class="desk-proof__state" data-proof-state="matched"><span class="desk-proof__num">02</span><span><b>Matched</b><small>Slug, district, and footage stay together</small></span></button></li>
-            <li><button type="button" class="desk-proof__state" data-proof-state="reviewed"><span class="desk-proof__num">03</span><span><b>Reviewed</b><small>Edit story, reject, or approve</small></span></button></li>
-            <li><button type="button" class="desk-proof__state" data-proof-state="fed"><span class="desk-proof__num">04</span><span><b>Fed</b><small>Approved stories reach Octopus</small></span></button></li>
+          <h2 class="desk__title" id="desk-title">From a reporter's file to the desk's next decision</h2>
+          <p class="desk__lede">Vartmaan does the sorting work around the story. The editor still decides what moves.</p>
+          <ol class="desk__states" data-desk-tabs>
+            <li><button type="button" class="desk__state is-active" data-desk-tab="received" aria-pressed="true"><span class="desk__num">01</span><span><b>Received</b><small>WhatsApp, Outlook, or Reporter app</small></span><i class="desk__timer" aria-hidden="true"></i></button></li>
+            <li><button type="button" class="desk__state" data-desk-tab="matched" aria-pressed="false"><span class="desk__num">02</span><span><b>Matched</b><small>Slug, district, and footage stay together</small></span><i class="desk__timer" aria-hidden="true"></i></button></li>
+            <li><button type="button" class="desk__state" data-desk-tab="reviewed" aria-pressed="false"><span class="desk__num">03</span><span><b>Reviewed</b><small>Edit story, reject, or approve</small></span><i class="desk__timer" aria-hidden="true"></i></button></li>
+            <li><button type="button" class="desk__state" data-desk-tab="fed" aria-pressed="false"><span class="desk__num">04</span><span><b>Fed</b><small>Approved stories reach Octopus</small></span><i class="desk__timer" aria-hidden="true"></i></button></li>
           </ol>
         </div>
-        <figure class="desk-proof__screen">
-          <img data-proof-image src="assets/screens/vartmaan-inbox-footage-clean.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Vartmaan intake inbox with a reporter story and footage status.">
-          <figcaption><span class="credit mono" data-proof-caption>Received / intake</span><span data-proof-copy>The story arrives with its source, slug, and first review state.</span></figcaption>
-        </figure>
-      </div>
-    </section>
 
-    <section class="surfaces paper" aria-labelledby="surfaces-title">
-      <div class="wrap">
-        <div class="surfaces__head">
-          <p class="kicker">The desk in practice</p>
-          <h2 class="surfaces__title" id="surfaces-title">One place to see what arrived, what matched, and what can move.</h2>
-        </div>
-        <div class="surfaces__feature">
-          <figure class="surfaces__hero"><img src="assets/screens/vartmaan-feed.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Vartmaan Feed for Octopus with approved stories, Hindi headlines, slugs, districts, and state switches."><figcaption><span class="credit mono">Feed for Octopus</span>Approved stories stay visible as a working queue, not a hidden export.</figcaption></figure>
-          <div class="surfaces__note"><span class="mono">THE OUTPUT DESK</span><h3>Approval is the handoff.</h3><p>Every item keeps its headline, slug, district, and review state until the editor sends it to Octopus.</p><a class="more" href="#film">Watch the handoff</a></div>
-        </div>
-        <div class="surfaces__split">
-          <figure><img src="assets/screens/vartmaan-detail-status-chips.webp" width="1450" height="488" loading="lazy" decoding="async" alt="Vartmaan footage statuses Found, Waiting, Not found, and Picked by hand with Re-check and Pick folder controls."><figcaption><span class="credit mono">FOOTAGE</span>Found, Waiting, Not found, Picked by hand.</figcaption></figure>
-          <figure><img src="assets/screens/vartmaan-access-roles.webp" width="1450" height="900" loading="lazy" decoding="async" alt="Vartmaan users and roles screen showing role-based access controls."><figcaption><span class="credit mono">ACCESS</span>Five roles and fifteen permission keys.</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="film ink" id="film" aria-labelledby="film-title"
-      data-film data-frames="assets/frames/vartmaan" data-count="118" data-fps="5.47" data-duration="21.6">
-      <div class="film__stage">
-        <div class="wrap film__grid">
-          <header class="film__head">
-            <p class="film__slug mono"><span class="live-dot" aria-hidden="true"></span>Wire / Vartmaan AI / assignment desk</p>
-            <h2 class="film__title" id="film-title">How a reporter's story reaches the desk with its footage</h2>
-          </header>
-          <div class="screen">
-            <canvas class="screen__canvas" role="img" aria-label="The Vartmaan AI film, scrubbed by scrolling. Each step is described in the wire log."></canvas>
-            <span class="screen__bug mono" aria-hidden="true">VARTMAAN AI</span>
-            <span class="screen__tc mono" aria-hidden="true" data-tc>00:00.0 / 00:21.6</span>
+        <div class="app" data-desk data-state="received" role="group" aria-label="The Vartmaan assignment desk, drawn with sample data">
+          <div class="app__bar">
+            <span class="app__brand">Vartamaan <span>Assignment desk</span></span>
+            <span class="app__tab is-on">Intake <b>9</b></span>
+            <span class="app__tab">Feed for Octopus</span>
+            <span class="app__user mono" aria-hidden="true">D</span>
           </div>
-          <ol class="wirelog" aria-label="Wire log: the Vartmaan AI film, step by step, in film timecode">
-            <li class="wirelog__item" data-at="0">
-              <img class="wirelog__still" src="assets/frames/vartmaan/f024.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A reporter files a story: the slug 141026_UDR_PARYATAN_SEASON_AV_REPORTER, read as 14 Oct 2026, Udaipur, tourist season, AV, with Footage marked Found.">
-              <p class="wirelog__time mono"><time datetime="PT0S">00:00</time> <span aria-hidden="true">/</span> STORY FILED</p>
-              <p class="wirelog__text">A reporter files a story. The slug <span class="mono slugtype">141026_UDR_PARYATAN_SEASON_AV_REPORTER</span> is kept as typed and read as Udaipur, tourist season, AV.</p>
+          <div class="app__body">
+            <div class="app__list">
+              <div class="app__filters"><span class="chip is-on">All sources</span><span class="chip">WhatsApp</span><span class="chip">Outlook</span><span class="chip">Reporter app</span></div>
+              <div class="app__filters"><span class="chip is-on">To review 9</span><span class="chip">Approved 7</span><span class="chip">Rejected 0</span></div>
+              <ul class="inbox">
+                <li class="inbox__row"><span class="avatar">BS<i class="src src--wa" title="WhatsApp"></i></span><span class="inbox__main"><b>Bhilwara stringer</b><span lang="hi">भीलवाड़ा में सांगानेरी गेट पर ज्वेलरी शॉप में चोरी</span></span><span class="inbox__time">8 min</span></li>
+                <li class="inbox__row"><span class="avatar">JR<i class="src src--wa"></i></span><span class="inbox__main"><b>Jodhpur reporter</b><span lang="hi">जोधपुर में तेज़ बारिश, कई इलाकों में जलभराव</span></span><span class="inbox__time">14 min</span></li>
+                <li class="inbox__row"><span class="avatar">BB<i class="src src--mail"></i></span><span class="inbox__main"><b>Barmer bureau</b><span lang="hi">बाड़मेर रिफ़ाइनरी का काम 85% पूरा</span></span><span class="inbox__time">22 min</span></li>
+                <li class="inbox__row is-sel"><span class="avatar">UR<i class="src src--wa"></i></span><span class="inbox__main"><b>Udaipur reporter</b><span lang="hi">उदयपुर में पर्यटन सीज़न शुरू, झील किनारे के होटल</span></span><span class="inbox__time">29 min</span></li>
+                <li class="inbox__row"><span class="avatar">KR<i class="src src--app"></i></span><span class="inbox__main"><b>Kota reporter</b><span lang="hi">कोटा में डेंगू का कहर, 24 घंटे में 40 नए मरीज़</span></span><span class="inbox__time">58 min</span></li>
+              </ul>
+            </div>
+
+            <div class="app__pane">
+              <!-- Received -->
+              <div class="pane" data-pane="received">
+                <p class="pane__who"><b>Udaipur reporter</b> · Reporter <span class="pill pill--src">WhatsApp</span></p>
+                <div class="msg">
+                  <p class="msg__slug mono">091126_UDR_PARYATAN_SEASON_AV_REPORTER</p>
+                  <p class="msg__file"><span class="msg__icon" aria-hidden="true"></span><span><b class="mono">IMG-20261109-WA0031.jpg</b><small>2.4 MB · JPG</small></span></p>
+                  <p class="msg__text" lang="hi">उदयपुर में पर्यटन सीज़न शुरू, झील किनारे के होटल 80% तक बुक। फतेहसागर और पिछोला पर सुबह से भीड़। विज़ुअल और होटल संघ अध्यक्ष की बाइट FTP पर डाल दी है।</p>
+                  <p class="msg__time mono">09:41</p>
+                </div>
+                <p class="pane__note"><span class="pill">Story</span> Photo and text sent within 90 seconds, joined into one item.</p>
+              </div>
+
+              <!-- Matched -->
+              <div class="pane" data-pane="matched">
+                <div class="slug" aria-label="The slug, read part by part">
+                  <span class="slug__part"><b class="mono">091126</b><small>9 Nov 2026</small></span><span class="slug__sep mono">_</span><span class="slug__part slug__part--hot"><b class="mono">UDR</b><small>Udaipur</small></span><span class="slug__sep mono">_</span><span class="slug__part"><b class="mono">PARYATAN_SEASON</b><small>Subject</small></span><span class="slug__sep mono">_</span><span class="slug__part"><b class="mono">AV</b><small>Type</small></span><span class="slug__sep mono">_</span><span class="slug__part"><b class="mono">REPORTER</b><small>Reporter</small></span>
+                </div>
+                <div class="footage">
+                  <p class="footage__head"><b>Footage</b> <span class="status status--found">Found</span><span class="footage__btns"><span class="mini">Re-check</span><span class="mini">Pick folder</span></span></p>
+                  <p class="footage__path mono">/Udaipur/2026/NOV 2026/091126/091126_UDR_PARYATAN_SEASON_AV_REPORTER</p>
+                  <ul class="files mono">
+                    <li><span>…_REPORTER_1.mp4</span><span>182.6 MB</span><span>09:52</span></li>
+                    <li><span>…_REPORTER_2.mp4</span><span>64.1 MB</span><span>09:58</span></li>
+                    <li><span>BYTE_HOTEL_SANGH.mp4</span><span>38.4 MB</span><span>10:03</span></li>
+                  </ul>
+                  <p class="footage__sum">3 files, 285.1 MB in all · District tag <span class="pill">Udaipur (UDR)</span></p>
+                </div>
+              </div>
+
+              <!-- Reviewed -->
+              <div class="pane" data-pane="reviewed">
+                <p class="pane__who"><b>Edit story</b> <span class="pill pill--state">To review</span></p>
+                <div class="form">
+                  <label class="field field--wide"><span>Headline</span><b lang="hi">उदयपुर में पर्यटन सीज़न शुरू, झील किनारे के होटल 80% तक बुक</b></label>
+                  <label class="field"><span>Location</span><b>Udaipur</b></label>
+                  <label class="field"><span>Category</span><b>City</b></label>
+                  <label class="field"><span>Priority</span><b>Normal</b></label>
+                  <label class="field"><span>Reporter</span><b>Udaipur reporter</b></label>
+                  <label class="field field--wide"><span>Slug</span><b class="mono">091126_UDR_PARYATAN_SEASON_AV_REPORTER</b></label>
+                </div>
+                <div class="decide"><span class="mini">Edit story</span><span class="mini mini--reject">Reject</span><span class="mini mini--approve">Approve</span></div>
+              </div>
+
+              <!-- Fed -->
+              <div class="pane" data-pane="fed">
+                <ol class="route route--app">
+                  <li class="is-done">Received</li><li class="is-done">Media</li><li class="is-done">Review</li><li class="is-done">FTP folder</li><li class="is-done">RSS feed</li>
+                </ol>
+                <div class="entry">
+                  <p class="entry__head"><span class="flash">FLASH</span><b lang="hi">उदयपुर में पर्यटन सीज़न शुरू, झील किनारे के होटल 80% तक बुक</b></p>
+                  <p class="entry__meta"><span class="mono">091126_UDR_PARYATAN_SEASON_AV_REPORTER</span> Udaipur · City · added 09 Nov, 10:12</p>
+                  <p class="entry__state">Waiting for Octopus to read it</p>
+                </div>
+                <div class="decide"><span class="mini">Send update</span><span class="mini mini--reject">Kill</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="app__caption" data-desk-live><span class="credit mono" data-desk-credit>Received / intake</span><span data-desk-copy>The story arrives with its source, slug, and first review state.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ONE STORY, SEVEN STEPS (scroll-pinned walkthrough, custom scenes) -->
+    <section class="walk paper" id="walk" aria-labelledby="walk-title" data-walk>
+      <div class="walk__stage">
+        <div class="wrap walk__grid">
+          <header class="walk__head">
+            <p class="walk__slug mono"><span class="live-dot" aria-hidden="true"></span>Wire / Vartmaan AI / assignment desk</p>
+            <h2 class="walk__title" id="walk-title">How a reporter's story reaches the desk with its footage</h2>
+          </header>
+
+          <div class="walk__screen" aria-hidden="true">
+            <span class="walk__bug mono">VARTMAAN AI</span>
+            <span class="walk__count mono" data-walk-count>01 / 07</span>
+
+            <!-- 1 Filed -->
+            <div class="scene scene--filed is-active" data-scene="0">
+              <div class="phone">
+                <p class="phone__top mono">Udaipur reporter → Desk</p>
+                <div class="bubble bubble--photo"><span class="bubble__img"></span><small class="mono">IMG-20261109-WA0031.jpg</small></div>
+                <div class="bubble"><b class="mono">091126_UDR_PARYATAN_SEASON_AV_REPORTER</b><span lang="hi">उदयपुर में पर्यटन सीज़न शुरू, झील किनारे के होटल 80% तक बुक।</span><small class="mono">09:41 ✓✓</small></div>
+              </div>
+              <p class="scene__label mono">STORY FILED · WHATSAPP</p>
+            </div>
+
+            <!-- 2 One inbox -->
+            <div class="scene scene--inbox" data-scene="1">
+              <div class="sources">
+                <span class="source">WhatsApp</span><span class="source">Outlook</span><span class="source">Reporter app</span>
+              </div>
+              <div class="funnel" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="merge">
+                <p class="merge__head mono">INTAKE · 1 ITEM</p>
+                <p class="merge__pieces"><span>Photo</span><span>Text</span><span>Voice note</span></p>
+                <p class="merge__note">Pieces sent within <b>90 s</b> become one item. Mail is checked every <b>60 s</b>.</p>
+              </div>
+            </div>
+
+            <!-- 3 Slug read -->
+            <div class="scene scene--slug" data-scene="2">
+              <p class="bigslug mono"><span>091126</span>_<span class="is-hot">UDR</span>_<span>PARYATAN_SEASON</span>_<span>AV</span>_<span>REPORTER</span></p>
+              <dl class="readout">
+                <div><dt class="mono">DATE</dt><dd>9 Nov 2026</dd></div>
+                <div><dt class="mono">DISTRICT</dt><dd>Udaipur</dd></div>
+                <div><dt class="mono">SUBJECT</dt><dd>Tourist season</dd></div>
+                <div><dt class="mono">TYPE</dt><dd>AV</dd></div>
+              </dl>
+              <p class="scene__label mono">KEPT AS TYPED · 1 OF 48 DISTRICTS</p>
+            </div>
+
+            <!-- 4 Footage found -->
+            <div class="scene scene--footage" data-scene="3">
+              <div class="scan">
+                <p class="scan__head mono"><span class="status status--found">Found</span> FTP · /Udaipur/2026/NOV 2026/091126/</p>
+                <ul class="scan__list mono">
+                  <li><span>…_REPORTER_1.mp4</span><span>182.6 MB</span></li>
+                  <li><span>…_REPORTER_2.mp4</span><span>64.1 MB</span></li>
+                  <li><span>BYTE_HOTEL_SANGH.mp4</span><span>38.4 MB</span></li>
+                </ul>
+                <p class="scan__foot mono"><span>Scan every 5 min</span><span>Waits up to 4 h</span><span>±1 day folders</span></p>
+              </div>
+            </div>
+
+            <!-- 5 Read-only -->
+            <div class="scene scene--readonly" data-scene="4">
+              <ul class="tree mono">
+                <li class="tree__row tree__row--locked"><span>/Udaipur/2026/NOV 2026/091126/…</span><b>READ ONLY</b></li>
+                <li class="tree__row tree__row--locked"><span>/Jodhpur/2026/NOV 2026/…</span><b>READ ONLY</b></li>
+                <li class="tree__row tree__row--own"><span>/Vartamaan_DND/091126_UDR_PARYATAN_SEASON_AV_REPORTER/</span><b>WRITES HERE</b></li>
+              </ul>
+              <p class="scene__label mono">THE REPORTER'S FOOTAGE IS NEVER CHANGED</p>
+            </div>
+
+            <!-- 6 Desk decides -->
+            <div class="scene scene--decide" data-scene="5">
+              <div class="decidebox">
+                <p class="decidebox__head" lang="hi">उदयपुर में पर्यटन सीज़न शुरू, झील किनारे के होटल 80% तक बुक</p>
+                <div class="decide decide--big"><span class="mini">Edit story</span><span class="mini mini--reject">Reject</span><span class="mini mini--approve">Approve</span></div>
+              </div>
+              <ol class="route">
+                <li class="is-done">Received</li><li class="is-done">Media</li><li class="is-now">Review</li><li>FTP folder</li><li>RSS feed</li>
+              </ol>
+            </div>
+
+            <!-- 7 Feed -->
+            <div class="scene scene--feed" data-scene="6">
+              <ul class="feedmini">
+                <li><span class="flash">FLASH</span><span lang="hi">उदयपुर में पर्यटन सीज़न शुरू</span></li>
+                <li><span class="flash flash--update">UPDATE</span><span lang="hi">झील किनारे के होटल 80% तक बुक</span></li>
+                <li class="is-killed"><span class="flash flash--kill">KILL</span><span lang="hi">पुराना शीर्षक हटाया गया</span></li>
+              </ul>
+              <ol class="route">
+                <li class="is-done">Received</li><li class="is-done">Media</li><li class="is-done">Review</li><li class="is-done">FTP folder</li><li class="is-done">RSS feed</li>
+              </ol>
+            </div>
+          </div>
+
+          <ol class="walklog" aria-label="One story, step by step">
+            <li class="walklog__item is-active" data-step="0">
+              <p class="walklog__time mono"><span>01</span> STORY FILED</p>
+              <p class="walklog__text">A reporter files a story. The slug <span class="mono slugtype">091126_UDR_PARYATAN_SEASON_AV_REPORTER</span> is kept as typed.</p>
             </li>
-            <li class="wirelog__item" data-at="5">
-              <img class="wirelog__still" src="assets/frames/vartmaan/f036.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Title card: Vartmaan AI, assignment-desk intake for newsrooms.">
-              <p class="wirelog__time mono"><time datetime="PT5S">00:05</time> <span aria-hidden="true">/</span> VARTMAAN AI</p>
-              <p class="wirelog__text">Vartmaan AI: assignment-desk intake for newsrooms.</p>
+            <li class="walklog__item" data-step="1">
+              <p class="walklog__time mono"><span>02</span> ONE INBOX</p>
+              <p class="walklog__text">WhatsApp, Outlook and the Reporter app go into one inbox. Pieces sent within 90 seconds become one item, and mail is checked every 60 seconds.</p>
             </li>
-            <li class="wirelog__item" data-at="8">
-              <img class="wirelog__still" src="assets/frames/vartmaan/f058.webp" width="1280" height="720" loading="lazy" decoding="async" alt="WhatsApp, Outlook and Reporter app chips above the words: One inbox for the desk.">
-              <p class="wirelog__time mono"><time datetime="PT8S">00:08</time> <span aria-hidden="true">/</span> ONE INBOX</p>
-              <p class="wirelog__text">WhatsApp, Outlook and the Reporter app go into one inbox. Pieces sent within 90 seconds become one item, and mail is checked every 60 seconds.</p>
+            <li class="walklog__item" data-step="2">
+              <p class="walklog__time mono"><span>03</span> SLUG READ</p>
+              <p class="walklog__text">The slug is read as 9 Nov 2026, Udaipur, tourist season, AV. The city token tags it to one of 48 districts.</p>
             </li>
-            <li class="wirelog__item" data-at="13">
-              <img class="wirelog__still" src="assets/frames/vartmaan/f080.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Finds the footage already on the FTP: a Footage panel marked Found, with the folder path and three files.">
-              <p class="wirelog__time mono"><time datetime="PT13S">00:13</time> <span aria-hidden="true">/</span> FOOTAGE FOUND</p>
-              <p class="wirelog__text">It finds the footage the reporter already put on the FTP. It scans every 5 minutes and waits up to 4 hours.</p>
+            <li class="walklog__item" data-step="3">
+              <p class="walklog__time mono"><span>04</span> FOOTAGE FOUND</p>
+              <p class="walklog__text">It finds the footage the reporter already put on the FTP. It scans every 5 minutes and waits up to 4 hours.</p>
             </li>
-            <li class="wirelog__item" data-at="16">
-              <p class="wirelog__time mono"><time datetime="PT16S">00:16</time> <span aria-hidden="true">/</span> READ-ONLY</p>
-              <p class="wirelog__text">Read-only on the reporter's footage: it never changes the reporter's footage; the only place it writes is its own folder.</p>
+            <li class="walklog__item" data-step="4">
+              <p class="walklog__time mono"><span>05</span> READ-ONLY</p>
+              <p class="walklog__text">It never changes the reporter's footage; the only place it writes is its own folder.</p>
             </li>
-            <li class="wirelog__item" data-at="18">
-              <img class="wirelog__still" src="assets/frames/vartmaan/f100.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Edit story, Reject and Approve buttons above the progress line Received, Media, Review, FTP folder, RSS feed.">
-              <p class="wirelog__time mono"><time datetime="PT18S">00:18</time> <span aria-hidden="true">/</span> DESK DECIDES</p>
-              <p class="wirelog__text">The desk edits, rejects or approves. The story moves along one line: Received, Media, Review, FTP folder, RSS feed.</p>
+            <li class="walklog__item" data-step="5">
+              <p class="walklog__time mono"><span>06</span> DESK DECIDES</p>
+              <p class="walklog__text">The desk edits, rejects or approves. The story moves along one line: Received, Media, Review, FTP folder, RSS feed.</p>
             </li>
-            <li class="wirelog__item" data-at="20">
-              <img class="wirelog__still" src="assets/frames/vartmaan/f112.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Feed for Octopus, with FLASH, UPDATE and KILL labels, under the completed progress line.">
-              <p class="wirelog__time mono"><time datetime="PT20S">00:20</time> <span aria-hidden="true">/</span> FEED FOR OCTOPUS</p>
-              <p class="wirelog__text">Approved stories reach Octopus as a feed, with FLASH, UPDATE and KILL.</p>
+            <li class="walklog__item" data-step="6">
+              <p class="walklog__time mono"><span>07</span> FEED FOR OCTOPUS</p>
+              <p class="walklog__text">Approved stories reach Octopus as a feed, with FLASH, UPDATE and KILL.</p>
             </li>
           </ol>
-          <div class="rail" role="group" aria-label="Jump to a step in the film">
+
+          <div class="rail" role="group" aria-label="Jump to a step">
             <div class="rail__line" aria-hidden="true"><span class="rail__fill"></span></div>
             <ol class="rail__steps">
-              <li><button type="button" data-jump="0"><span class="rail__n" aria-hidden="true">1</span><span class="rail__label">Filed</span></button></li>
-              <li><button type="button" data-jump="5"><span class="rail__n" aria-hidden="true">2</span><span class="rail__label">Title</span></button></li>
-              <li><button type="button" data-jump="8"><span class="rail__n" aria-hidden="true">3</span><span class="rail__label">Inbox</span></button></li>
-              <li><button type="button" data-jump="13"><span class="rail__n" aria-hidden="true">4</span><span class="rail__label">Footage</span></button></li>
-              <li><button type="button" data-jump="16"><span class="rail__n" aria-hidden="true">5</span><span class="rail__label">Read-only</span></button></li>
-              <li><button type="button" data-jump="18"><span class="rail__n" aria-hidden="true">6</span><span class="rail__label">Decide</span></button></li>
-              <li><button type="button" data-jump="20"><span class="rail__n" aria-hidden="true">7</span><span class="rail__label">Feed</span></button></li>
+              <li><button type="button" data-jump="0" class="is-active" aria-current="step"><span class="rail__n" aria-hidden="true">1</span><span class="rail__label">Filed</span></button></li>
+              <li><button type="button" data-jump="1"><span class="rail__n" aria-hidden="true">2</span><span class="rail__label">Inbox</span></button></li>
+              <li><button type="button" data-jump="2"><span class="rail__n" aria-hidden="true">3</span><span class="rail__label">Slug</span></button></li>
+              <li><button type="button" data-jump="3"><span class="rail__n" aria-hidden="true">4</span><span class="rail__label">Footage</span></button></li>
+              <li><button type="button" data-jump="4"><span class="rail__n" aria-hidden="true">5</span><span class="rail__label">Read-only</span></button></li>
+              <li><button type="button" data-jump="5"><span class="rail__n" aria-hidden="true">6</span><span class="rail__label">Decide</span></button></li>
+              <li><button type="button" data-jump="6"><span class="rail__n" aria-hidden="true">7</span><span class="rail__label">Feed</span></button></li>
             </ol>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="numbers paper" aria-labelledby="numbers-title">
+    <!-- 5. THE DESK IN PRACTICE: feed, footage statuses, roles -->
+    <section class="surfaces ink" id="surfaces" aria-labelledby="surfaces-title">
       <div class="wrap">
-        <h2 class="rulehead" id="numbers-title">By the numbers</h2>
-        <p class="numbers__note">Figures as Vartmaan AI runs today, set like the market page.</p>
-        <div class="numbers__grid">
-          <table class="board">
-            <caption>Intake and footage</caption>
-            <thead><tr><th scope="col">Code</th><th scope="col" class="num">Figure</th><th scope="col">What it measures</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">VRT.SRC</th><td class="num">3</td><td>Sources into one inbox: WhatsApp, Outlook, Reporter app</td></tr>
-              <tr><th scope="row">VRT.MRG</th><td class="num">90 s</td><td>Window that merges texts, photos and voice notes</td></tr>
-              <tr><th scope="row">VRT.MAIL</th><td class="num">60 s</td><td>Mail check</td></tr>
-              <tr><th scope="row">VRT.KIND</th><td class="num">4</td><td>Item kinds: story, press release, day plan, not a story</td></tr>
-              <tr><th scope="row">VRT.DST</th><td class="num">48</td><td>Districts tagged from the city token</td></tr>
-              <tr><th scope="row">VRT.FTP</th><td class="num">5 min</td><td>FTP footage scan</td></tr>
-              <tr><th scope="row">VRT.WAIT</th><td class="num">4 h</td><td>Longest wait for footage</td></tr>
-              <tr><th scope="row">VRT.DAY</th><td class="num">±1 day</td><td>Day folders checked around the story's date</td></tr>
-              <tr><th scope="row">VRT.STAT</th><td class="num">5</td><td>Footage statuses</td></tr>
-            </tbody>
-          </table>
-          <table class="board">
-            <caption>Desk and access</caption>
-            <thead><tr><th scope="col">Code</th><th scope="col" class="num">Figure</th><th scope="col">What it measures</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">VRT.TYPE</th><td class="num">10</td><td>Story types</td></tr>
-              <tr><th scope="row">VRT.REV</th><td class="num">6</td><td>Review states</td></tr>
-              <tr><th scope="row">VRT.ROLE</th><td class="num">5</td><td>Roles</td></tr>
-              <tr><th scope="row">VRT.KEY</th><td class="num">15</td><td>Permission keys</td></tr>
-              <tr><th scope="row">VRT.LOCK</th><td class="num">10 / 15 min</td><td>Failed logins before lockout</td></tr>
-              <tr><th scope="row">VRT.UPL</th><td class="num">500 MB</td><td>Upload limit; larger files go by FTP</td></tr>
-              <tr><th scope="row">VRT.APP</th><td class="num">20</td><td>Files per report in the Reporter app</td></tr>
-            </tbody>
-          </table>
+        <div class="surfaces__head">
+          <p class="kicker">The desk in practice</p>
+          <h2 class="surfaces__title" id="surfaces-title">One place to see what arrived, what matched, and what can move.</h2>
+        </div>
+
+        <div class="surfaces__feature">
+          <div class="feed" role="group" aria-labelledby="feed-title">
+            <div class="feed__top">
+              <div><p class="feed__title" id="feed-title">Feed for Octopus</p><p class="feed__sub">What Octopus reads. Each approved story is one entry.</p></div>
+              <p class="feed__stat"><b data-feed-count>4</b><span>in the feed</span></p>
+            </div>
+            <ul class="feed__list">
+              <li class="feed__row">
+                <div class="feed__main"><p><span class="flash">FLASH</span><b lang="hi">पुष्कर मेले के लिए स्पेशल ट्रेनें, रेलवे ने जारी किया शेड्यूल</b></p><p class="feed__meta"><span class="mono">091126_AJM_PUSHKAR_MELA_AV_REPORTER</span> Ajmer · City · 09:22</p></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Pushkar fair entry in the feed"><span></span></button>
+              </li>
+              <li class="feed__row">
+                <div class="feed__main"><p><span class="flash flash--update">UPDATE</span><b lang="hi">बीकानेर ऊंट उत्सव की तैयारियां शुरू, विदेशी पर्यटकों के लिए नए कार्यक्रम</b></p><p class="feed__meta"><span class="mono">091126_BKN_CAMEL_FESTIVAL_AV_REPORTER</span> Bikaner · Culture · 08:12</p></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Bikaner camel festival entry in the feed"><span></span></button>
+              </li>
+              <li class="feed__row">
+                <div class="feed__main"><p><b lang="hi">एम्स जोधपुर में नई ओपीडी विंग शुरू, रोज़ 3,000 मरीज़ देख सकेंगे</b></p><p class="feed__meta"><span class="mono">091126_JDH_AIIMS_OPD_AV_REPORTER</span> Jodhpur · City · 08:05</p></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="AIIMS Jodhpur entry in the feed"><span></span></button>
+              </li>
+              <li class="feed__row">
+                <div class="feed__main"><p><b lang="hi">सरिस्का में बाघिन ने तीन शावकों को जन्म दिया</b></p><p class="feed__meta"><span class="mono">091126_ALW_SARISKA_TIGER_AV_REPORTER</span> Alwar · Wildlife · 07:55</p></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Sariska tiger entry in the feed"><span></span></button>
+              </li>
+            </ul>
+            <p class="feed__foot">Switch an entry off to take it out of the feed without deleting the FTP folder.</p>
+          </div>
+          <div class="surfaces__note">
+            <span class="mono">THE OUTPUT DESK</span>
+            <h3>Approval is the handoff.</h3>
+            <p>Every item keeps its headline, slug, district, and review state until the editor sends it to Octopus. Try the switches: an entry can leave the feed without touching its folder.</p>
+            <a class="more" href="#walk">Watch the handoff</a>
+          </div>
+        </div>
+
+        <div class="surfaces__split">
+          <figure class="card">
+            <div class="statuses">
+              <p class="statuses__row"><span class="status status--found">Found</span><span>Matched to the slug on the FTP.</span></p>
+              <p class="statuses__row"><span class="status status--wait">Waiting</span><span>Not on the FTP yet. Checked every 5 minutes, up to 4 hours.</span></p>
+              <p class="statuses__row"><span class="status status--none">Not found</span><span>Nothing turned up in time.</span></p>
+              <p class="statuses__row"><span class="status status--hand">Picked by hand</span><span>The desk chose the folder.</span></p>
+              <p class="statuses__row"><span class="status status--off">Not checked</span><span>The matcher has not checked this item yet.</span></p>
+              <p class="statuses__btns"><span class="mini">Re-check</span><span class="mini">Pick folder</span></p>
+            </div>
+            <figcaption><span class="credit mono">FOOTAGE</span>Five statuses, so the desk always knows where the footage stands.</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="roles" role="table" aria-label="What each desk role can do, part of the role matrix">
+              <div class="roles__row roles__row--head" role="row"><span role="columnheader">Feature</span><span role="columnheader">Super admin</span><span role="columnheader">Admin</span><span role="columnheader">Assignment desk</span><span role="columnheader">Chief editor</span></div>
+              <div class="roles__row" role="row"><span role="rowheader">See the overview</span><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i></div>
+              <div class="roles__row" role="row"><span role="rowheader">See intake messages</span><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i></div>
+              <div class="roles__row" role="row"><span role="rowheader">Edit, approve and reject stories</span><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i><i role="cell" class="n">No</i></div>
+              <div class="roles__row" role="row"><span role="rowheader">Pick a story's footage folder</span><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i><i role="cell" class="n">No</i></div>
+              <div class="roles__row" role="row"><span role="rowheader">Take entries out of the feed</span><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i><i role="cell" class="n">No</i><i role="cell" class="n">No</i></div>
+              <div class="roles__row" role="row"><span role="rowheader">Change users' roles</span><i role="cell" class="y">Yes</i><i role="cell" class="y">Yes</i><i role="cell" class="n">No</i><i role="cell" class="n">No</i></div>
+              <div class="roles__row" role="row"><span role="rowheader">See connection details</span><i role="cell" class="y">Yes</i><i role="cell" class="n">No</i><i role="cell" class="n">No</i><i role="cell" class="n">No</i></div>
+            </div>
+            <figcaption><span class="credit mono">ACCESS</span>Five roles and fifteen permission keys. Part of the matrix for the desk roles.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="colophon ink" id="colophon" tabindex="-1">
@@ -244,7 +448,7 @@
         <nav aria-label="Footer">
           <h2 class="colophon__head mono">On this page</h2>
           <ul class="colophon__links">
-            <li><a href="#main" aria-current="page">Home</a></li>
+            <li><a href="#top" aria-current="page">Home</a></li>
             <li><a href="/how-it-works" target="_top">How it works</a></li>
             <li><a href="/proof" target="_top">Proof</a></li>
             <li><a href="/contact" target="_top">Contact</a></li>

@@ -1,9 +1,12 @@
 /* Vartmaan AI · front-page intro: tablet screen → paper → crumpled ball → today's edition.
-   Runs only when <html> has .has-intro (set by the inline head check: motion allowed,
-   viewport at least 501px tall, WebGL available). three.js is fetched lazily after
-   first paint, pinned with SRI. On any failure the intro section is removed and the
-   page starts at the masthead. Renders only while the intro is in view and the
-   scroll progress is still changing. */
+   It is the first thing on the page. Runs only when <html> has .has-intro (set by the
+   inline head check: motion allowed, viewport at least 501px tall). The stage is
+   pinned by CSS (sticky) while the visitor scrolls the runway; one ScrollTrigger maps
+   that scroll to progress 0..1. track(p) drives the CSS hand-off (--settle, --front,
+   is-* classes, html.front-ready for the navbar) from the first scroll, even before
+   three.js has loaded. three.js is fetched lazily after load, pinned with SRI. On any
+   failure the 3D layer is dropped and the real newspaper hero shows on its own.
+   Renders only while the intro is in view and the progress is still changing. */
 (function () {
   "use strict";
   var doc = document, root = doc.documentElement;
@@ -14,19 +17,38 @@
   var THREE_SRI = "sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu";
   var SCREEN_SRC = "assets/screens/vartmaan-inbox-footage-clean.webp";
 
-  var stage = section.querySelector(".intro__stage");
+  var sceneEl = section.querySelector(".intro__scene");
+  var runway = section.querySelector(".intro__runway");
+  var front = section.querySelector("[data-front]");
+  var skipBtn = section.querySelector("[data-intro-skip]");
   var canvas = section.querySelector(".intro__canvas");
   var cap = section.querySelector("[data-intro-cap]");
   var capNote = section.querySelector("[data-intro-note]");
-  var paperLayer = section.querySelector(".intro__paper");
   var failed = false, live = false;
+  var trig = null;          // the one ScrollTrigger for the intro
+  var progress = 0;         // latest scroll progress 0..1
+  var renderer3d = null;    // set once the 3D scene is built: { setTarget(p) }
+  var READY = 0.9;          // from here the newspaper is the page and the navbar is down
 
   function fail(why) {
     if (failed) return;
     failed = true;
     if (window.console && why) console.info("[intro] fallback:", why);
+    // if the reader is already past the intro, the runway collapsing would
+    // jump the page up by its height: scroll back by the same amount
+    var shift = (trig && window.scrollY > trig.end && runway) ? runway.offsetHeight : 0;
+    if (trig) { trig.kill(); trig = null; }
+    renderer3d = null;
     root.classList.remove("has-intro");
-    section.hidden = true;
+    if (shift) {
+      var y = Math.max(0, window.scrollY - shift), sc = window.vartmaanScroll;
+      if (sc && sc.lenis) sc.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+    }
+    root.classList.add("front-ready");
+    section.style.removeProperty("--settle");
+    section.style.removeProperty("--front");
+    section.classList.remove("is-started", "is-handoff", "is-settled", "is-live");
+    section.removeAttribute("data-stage");
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
 
@@ -287,7 +309,7 @@
     function pose(a, b, t) { var o = {}; for (var k in a) o[k] = lerp(a[k], b[k], t); return o; }
 
     function resize() {
-      var w = stage.clientWidth, h = stage.clientHeight;
+      var w = sceneEl.clientWidth, h = sceneEl.clientHeight;
       if (!w || !h) return;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DPR_CAP));
       renderer.setSize(w, h, false);
@@ -306,7 +328,6 @@
       BALL.s = ballScale;
     }
 
-    var STATE = {};
     function apply(p) {
       var paperize = ss(0.04, 0.14, p), curl = ss(0.07, 0.3, p), lift = ss(0.2, 0.42, p);
       var unfold = ss(0.62, 0.84, p), crumple = ss(0.28, 0.48, p) - unfold;
@@ -326,14 +347,6 @@
       tabMat.opacity = glassMat.opacity = 1 - tabOut; tablet.visible = tabOut < 1;
       shMat.opacity = 0.55 * (ss(0.32, 0.46, p) - ss(0.62, 0.76, p));
       shadow.position.y = -0.62 * Math.max(1, ballScale * 0.9); shadow.scale.setScalar(ballScale);
-      if (paperLayer) paperLayer.style.opacity = settle.toFixed(3);
-      var ci = 0; for (var i = 0; i < CAPS.length; i++) if (p >= CAPS[i][0]) ci = i;
-      if (STATE.cap !== ci) {
-        STATE.cap = ci;
-        cap.textContent = CAPS[ci][1]; capNote.textContent = CAPS[ci][2];
-        section.setAttribute("data-stage", String(ci));
-      }
-      section.classList.toggle("is-settled", settle > 0.5);
     }
 
     /* render on demand: ease the shown progress toward the scroll target, then stop */
@@ -354,42 +367,110 @@
     function kick() { if (!raf && inView) raf = requestAnimationFrame(frame); }
 
     resize();
-    var ST = window.ScrollTrigger;
-    var trig = ST.create({
-      trigger: section, start: "top top", end: "bottom bottom",
-      onUpdate: function (self) { target = self.progress; kick(); },
-      onRefresh: function (self) { target = self.progress; resize(); shown = -1; kick(); }
-    });
-    target = trig.progress || 0;
+    target = progress;
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (e) { inView = e[0].isIntersecting; if (inView) { shown = -1; kick(); } }).observe(section);
     }
-    if ("ResizeObserver" in window) new ResizeObserver(function () { resize(); shown = -1; kick(); }).observe(stage);
+    if ("ResizeObserver" in window) new ResizeObserver(function () { resize(); shown = -1; kick(); }).observe(sceneEl);
     renderer.domElement.addEventListener("webglcontextlost", function (e) { e.preventDefault(); fail("WebGL context lost"); });
 
     apply(target); renderer.render(scene, camera); shown = target;
     // a shader that does not compile leaves a blank canvas: fall back instead
     var bad = (renderer.info.programs || []).some(function (pr) { return pr.diagnostics && pr.diagnostics.runnable === false; });
     if (bad || renderer.getContext().isContextLost()) throw new Error("shader did not compile");
-    window.__vartmaanIntro = { stats: stats, progress: function () { return shown; }, sheetWidth: function () { return sheetFrac; } };
+    window.__vartmaanIntro = { stats: stats, progress: function () { return shown; }, track: function () { return progress; }, sheetWidth: function () { return sheetFrac; } };
+    return {
+      setTarget: function (p) { target = p; kick(); },
+      refresh: function (p) { target = p; resize(); shown = -1; kick(); }
+    };
+  }
+
+  /* ---------- progress → CSS hand-off (runs before and after three.js) ---------- */
+  var capIndex = -1;
+  function track(p) {
+    if (failed) return;
+    progress = p;
+    var settle = ss(0.84, 1, p), frontIn = ss(0.88, 1, p);
+    section.style.setProperty("--settle", settle.toFixed(3));
+    section.style.setProperty("--front", frontIn.toFixed(3));
+    section.classList.toggle("is-started", p > 0.02);
+    section.classList.toggle("is-handoff", frontIn > 0.001);
+    section.classList.toggle("is-settled", p >= READY);
+    root.classList.toggle("front-ready", p >= READY);
+    var ci = 0; for (var i = 0; i < CAPS.length; i++) if (p >= CAPS[i][0]) ci = i;
+    if (capIndex !== ci) {
+      capIndex = ci;
+      if (cap) cap.textContent = CAPS[ci][1];
+      if (capNote) capNote.textContent = CAPS[ci][2];
+      section.setAttribute("data-stage", String(ci));
+    }
+    if (renderer3d) renderer3d.setTarget(p);
+  }
+
+  function endY() { return trig ? trig.end + 2 : section.offsetTop + (runway ? runway.offsetHeight : 0) + 2; }
+  function skipToFront(focusTitle) {
+    var y = endY();
+    var sc = window.vartmaanScroll;
+    if (sc && sc.to) sc.to(y); else window.scrollTo({ top: y, behavior: "auto" });
+    if (!focusTitle) return;
+    var title = doc.getElementById("front-title");
+    if (!title) return;
+    if (!title.hasAttribute("tabindex")) title.setAttribute("tabindex", "-1");
+    title.focus({ preventScroll: true });
+  }
+
+  function startTracking() {
+    if (trig || failed) return !!trig;
+    var gsap = window.gsap, ST = window.ScrollTrigger;
+    if (!gsap || !ST) return false;
+    gsap.registerPlugin(ST);
+    trig = ST.create({
+      trigger: section, start: "top top",
+      end: function () { return "+=" + (runway ? runway.offsetHeight : 0); },
+      invalidateOnRefresh: true,
+      onUpdate: function (self) { track(self.progress); },
+      onRefresh: function (self) { track(self.progress); if (renderer3d) renderer3d.refresh(self.progress); }
+    });
+    track(trig.progress || 0);
+    if (skipBtn) skipBtn.addEventListener("click", function () { skipToFront(true); });
+    // "Home" and "Skip to content" go to the settled newspaper, never back to the
+    // tablet (that would replay the intro and take the navbar away). Listening on
+    // the links themselves runs before edition.js's document-level anchor handler.
+    Array.prototype.forEach.call(doc.querySelectorAll('a[href="#top"], a[href="#main"]'), function (a) {
+      a.addEventListener("click", function (ev) {
+        if (failed || !root.classList.contains("has-intro")) return;
+        ev.preventDefault(); ev.stopPropagation();
+        skipToFront(true);
+        if (history.replaceState) history.replaceState(null, "", "#top");
+      });
+    });
+    // keyboard users never sit on the newspaper's links while it is still invisible
+    if (front) front.addEventListener("focusin", function () {
+      if (!failed && progress < READY) skipToFront(false);
+    });
     return true;
   }
 
-  /* ---------- start after first paint ---------- */
+  /* ---------- start: tracker at DOMContentLoaded, three.js after first paint ---------- */
   function start() {
-    if (!window.gsap || !window.ScrollTrigger) { fail("GSAP not available"); return; }
+    if (failed) return;
+    if (!startTracking()) { fail("GSAP not available"); return; }
     var timer = setTimeout(function () { if (!live) fail("timed out"); }, 12000);
     var three = window.THREE ? Promise.resolve() : loadScript(THREE_SRC, THREE_SRI);
     Promise.all([three, loadImage(SCREEN_SRC), fontsReady()]).then(function (r) {
       if (failed) return;
       var THREE = window.THREE;
       if (!THREE) throw new Error("three.js missing");
-      build(THREE, screenCanvas(r[1]), newsCanvas());
+      renderer3d = build(THREE, screenCanvas(r[1]), newsCanvas());
       live = true; clearTimeout(timer);
       section.classList.add("is-live");
       window.ScrollTrigger.refresh();
     }).catch(function (e) { clearTimeout(timer); fail(e && e.message); });
   }
+
+  // Deferred CDN scripts (GSAP, ScrollTrigger) have run by DOMContentLoaded.
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", startTracking);
+  else startTracking();
 
   function afterPaint() { requestAnimationFrame(function () { setTimeout(start, 0); }); }
   if (doc.readyState === "complete") afterPaint();

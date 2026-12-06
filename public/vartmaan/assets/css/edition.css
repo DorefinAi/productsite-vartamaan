@@ -462,7 +462,7 @@ figcaption {
   .film.is-scrub .wirelog__item {
     opacity: 1; pointer-events: auto;
     padding: 10px 0 10px 14px;
-    border-left: 3px solid transparent; border-bottom: 1px solid var(--ink-rule);
+     border-left: 3px solid transparent; border-bottom: 1px solid var(--ink-rule);
     display: grid; grid-template-rows: auto 0fr;
     transition: grid-template-rows .35s var(--ease), border-color .2s;
   }
@@ -859,9 +859,6 @@ figcaption {
 .intro.is-settled .intro__caption, .intro.is-settled .intro__skip { color: var(--ink); }
 .intro.is-settled .intro__note { color: var(--paper-muted); }
 .intro.is-settled .intro__skip:hover { background: var(--ink); color: var(--paper); }
-/* The settled newspaper already carries the Vartmaan home identity. Keep the
-   real masthead from rendering a second time directly after the intro. */
-.has-intro .intro.is-settled ~ .masthead { display: none; }
 
 /* Product proof: a four-state decision rail gives the landing page a concrete
    workflow to follow instead of another equal feature grid. */
