@@ -1,4 +1,7 @@
+import type { Metadata } from 'next'
 import '../site.css'
+
+export const metadata: Metadata = { title: "How it works", description: "How a reporter's story reaches the assignment desk with its slug and footage intact, and where a human editor takes over.", alternates: { canonical: "/how-it-works/" }, openGraph: { title: "How it works | Vartmaan AI", url: "/how-it-works/" } }
 
 const steps = [
   ['01', 'Received', 'WhatsApp, Outlook, or the Reporter app enters one desk inbox.'],
