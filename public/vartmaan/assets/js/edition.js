@@ -1,4 +1,4 @@
-/* Vartmaan AI · edition script, shared by all five pages.
+/* Vartamaan AI · edition script, shared by all five pages.
    Runs before the CDN scripts (it is the first deferred script), so the
    dateline, progress bar and ticker never wait on a CDN.
    The scroll-scrubbed films start on DOMContentLoaded, after GSAP/Lenis have

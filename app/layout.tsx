@@ -3,14 +3,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vartamaanai.com"),
-  title: { default: "Vartmaan AI | Assignment-desk intake for Hindi newsrooms", template: "%s | Vartmaan AI" },
+  title: { default: "Vartamaan AI | Assignment-desk intake for Hindi newsrooms", template: "%s | Vartamaan AI" },
   description: "Assignment-desk intake for the Hindi newsroom.",
-  applicationName: "Vartmaan AI",
+  applicationName: "Vartamaan AI",
   openGraph: {
     type: "website",
-    siteName: "Vartmaan AI",
+    siteName: "Vartamaan AI",
     locale: "en_IN",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Vartmaan AI assignment-desk inbox" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Vartamaan AI assignment-desk inbox" }],
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
 };

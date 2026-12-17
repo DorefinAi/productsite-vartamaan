@@ -1,4 +1,4 @@
-/* Vartmaan AI · front page components (index.html only).
+/* Vartamaan AI · front page components (index.html only).
    Runs after edition.js has set up smooth scrolling (window.vartmaanScroll).
    1. navbar fallback + inert while hidden
    2. desk app window: four states, autoplay while in view

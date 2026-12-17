@@ -1,4 +1,4 @@
-/* Vartmaan AI · front-page intro: tablet screen → paper → crumpled ball → today's edition.
+/* Vartamaan AI · front-page intro: tablet screen → paper → crumpled ball → today's edition.
    It is the first thing on the page. Runs only when <html> has .has-intro (set by the
    inline head check: motion allowed, viewport at least 501px tall). The stage is
    pinned by CSS (sticky) while the visitor scrolls the runway; one ScrollTrigger maps
@@ -85,7 +85,7 @@
   function fontsReady() {
     if (!doc.fonts || !doc.fonts.load) return Promise.resolve();
     var wanted = ["700 80px Newsreader", "600 40px Newsreader", "400 20px Newsreader", "500 30px 'Anek Devanagari'", "500 16px 'JetBrains Mono'", "600 16px 'Instrument Sans'"];
-    var all = Promise.all(wanted.map(function (f) { return doc.fonts.load(f, "Vartmaan वर्तमान").catch(function () {}); }));
+    var all = Promise.all(wanted.map(function (f) { return doc.fonts.load(f, "Vartamaan वर्तमान").catch(function () {}); }));
     return Promise.race([all, new Promise(function (r) { setTimeout(r, 2500); })]);
   }
 
@@ -138,7 +138,7 @@
     // nameplate
     x.textAlign = "center";
     x.font = "700 " + 205 * k + "px Newsreader, Georgia, serif";
-    x.fillText("Vartmaan AI", W / 2, 335 * k);
+    x.fillText("Vartamaan AI", W / 2, 335 * k);
     x.font = "500 " + 44 * k + "px 'Anek Devanagari', 'Nirmala UI', sans-serif";
     x.fillText("वर्तमान", W / 2, 420 * k);
     // ears
@@ -155,7 +155,7 @@
     var top = 540 * k, gap = 56 * k, col = (cw - 2 * gap) / 3;
     var cols = [
       ["Every reporter's file reaches one desk, with its slug and its footage.",
-       "Stories arrive on WhatsApp, in Outlook and through the Reporter app. Vartmaan AI gathers them into one inbox, keeps the reporter's slug as typed, tags the district, and finds the footage the reporter already put on the newsroom FTP."],
+       "Stories arrive on WhatsApp, in Outlook and through the Reporter app. Vartamaan AI gathers them into one inbox, keeps the reporter's slug as typed, tags the district, and finds the footage the reporter already put on the newsroom FTP."],
       ["From a reporter's phone to the Octopus feed",
        "Follow the Udaipur tourist-season story through filing, the inbox, its slug and folder, the footage match, the district tag, the editor, and Approve."],
       ["Read-only by design",
