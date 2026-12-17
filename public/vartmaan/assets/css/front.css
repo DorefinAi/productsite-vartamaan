@@ -539,3 +539,6 @@ html { scroll-padding-top: calc(var(--nav-h) + 12px); }
 }
 @media (max-width: 559px) { .intro__stamp { display: none; } .has-intro .intro__skip { top: 14px; } }
 .front__title:focus { outline: none; } /* programmatic focus target after Skip / Home */
+
+.sitenav__brand{display:inline-flex;align-items:center;gap:10px}
+.sitenav__logo{width:28px;height:28px;border-radius:7px;display:block;flex:none}
