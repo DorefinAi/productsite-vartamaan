@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&display=swap">
   <link rel="stylesheet" href="assets/css/edition.css?v=9">
   <link rel="stylesheet" href="assets/css/front.css?v=9">
-  <script>(function(){try{var force=new URLSearchParams(location.search).has('motion');if((!force&&matchMedia('(prefers-reduced-motion: reduce)').matches)||innerHeight<501)return;document.documentElement.classList.add('has-intro')}catch(e){}})();</script>
+  <script>(function(){try{var force=true;/* the home page always plays the intro, as it did inside the old iframe (which passed ?motion=1) */if((!force&&matchMedia('(prefers-reduced-motion: reduce)').matches)||innerHeight<501)return;document.documentElement.classList.add('has-intro')}catch(e){}})();</script>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <script src="assets/js/edition.js?v=9" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
