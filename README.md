@@ -11,7 +11,14 @@ python -m http.server 4431 --bind 127.0.0.1
 
 ## Publish
 
-Every push to `main` goes live: GitHub Actions runs `npm run build`, which copies `site/` to `out/`, and sends `out/` to the Cloudflare Pages project `vartmaan-ai`.
+```bash
+npm run build
+npx wrangler@4 pages deploy out --project-name vartmaan-ai --branch main
+```
+
+`npm run build` copies `site/` to `out/`. The Cloudflare Pages project is `vartmaan-ai`.
+
+A push to `main` does not publish yet. Cloudflare also builds each push, but its saved build command is for the previous Next.js site and fails. To fix it, set the build command to `npm run build` and the output directory to `out` in the project's build settings. The GitHub Actions deploy step fails too.
 
 ## Layout
 
