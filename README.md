@@ -1,68 +1,36 @@
-# Vartmaan AI
+# Vartamaan AI site
 
-Vartmaan is an assignment-desk intake system for newsrooms. It brings stories from WhatsApp, Outlook, and the Reporter app into one inbox, keeps each reporter's slug and footage together, and leaves the final decision with a person on the desk.
+The public product site for Vartamaan AI, at https://vartamaanai.com. Plain HTML, CSS and JavaScript, with no libraries.
 
-This repository contains the public product site for Vartmaan AI, built with Next.js and designed for static deployment on Cloudflare Pages.
-
-## Site map
-
-- `/` — the Vartmaan editorial homepage and paper-to-screen introduction
-- `/how-it-works` — the four-step workflow: Received, Matched, Reviewed, Fed
-- `/proof` — product evidence and sample inbox/footage surfaces
-- `/contact` — contact page for the assignment desk
-
-The homepage keeps the newspaper-inspired visual language: newsprint texture, restrained red accents, editorial typography, and the original paper-rolling introduction.
-
-## Run locally
-
-Requirements: Node.js 20+ and npm.
+## Preview
 
 ```bash
-npm install
-npm run dev
+cd site
+python -m http.server 4431 --bind 127.0.0.1
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Publish
 
-To create the production export:
+Every push to `main` goes live: GitHub Actions runs `npm run build`, which copies `site/` to `out/`, and sends `out/` to the Cloudflare Pages project `vartmaan-ai`.
 
-```bash
-npm run build
-```
-
-The static output is generated in `out/`.
-
-## Cloudflare Pages
-
-This project is configured with `output: 'export'` in `next.config.mjs`.
-
-For a Git-connected Cloudflare Pages project use:
-
-- Build command: `npm run build`
-- Build output directory: `out`
-- Node version: `20`
-
-Or deploy from the terminal after authenticating Wrangler:
-
-```bash
-npx wrangler login
-npx wrangler pages deploy out --project-name vartmaan-ai
-```
-
-## Project structure
+## Layout
 
 ```text
-app/                         Next.js routes and shared site styles
-public/vartmaan/             Vartmaan homepage, assets, screens, and animation files
-next.config.mjs              Static export configuration
+site/index.html            home
+site/<page>/index.html     how-it-works, features, security, faq, contact, privacy, photos
+site/404.html              page not found
+site/assets/site.css       shared type, colours, nav, footer and the home page
+site/assets/pages.css      inner pages
+site/assets/base.js        menu, contact form, footer drawing, role list (every page)
+site/assets/site.js        home page only: opening, photo panels, sample desk
+site/_redirects            addresses from the previous site
 ```
 
-The legacy Vartmaan page is intentionally kept under `public/vartmaan/` because its paper animation and editorial interactions are authored as a self-contained static experience and embedded by the Next.js homepage.
+The nav and footer are repeated in each page, so change them in all of them. After changing a CSS or JS file, raise its `?v=` number in the pages: browsers keep assets for a week.
 
-## Content note
+## Content rules
 
-All product screens and stories shown on this site are sample data for demonstration. No real newsroom feed is connected. Sample phone numbers are blurred.
-
-## Brand
-
-Vartmaan AI is made with Dorefin AI.
+- Show only features that are live. Built-but-off features go under "Coming next".
+- No customer names, logos, reporter names or phone numbers. All stories shown are samples.
+- Photos are from Wikimedia Commons under CC BY and CC BY-SA. Keep `/photos/` up to date: the licences require it.
+- Fonts: Albert Sans and Anek Devanagari (SIL Open Font License).
